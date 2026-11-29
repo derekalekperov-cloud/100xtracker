@@ -8,7 +8,7 @@
       "peak": 14734572.39232,
       "emptied_alerted": false,
       "last_batch": 1795516449.0674531,
-      "_eq_checked": 1795963941.4423769
+      "_eq_checked": 1795967115.9736555
     },
     "0x89da4baec446f35a1cbe17a9d1ee5c70b05ee43f": {
       "label": "old wallet",
@@ -17,7 +17,7 @@
       "peak": 0.251396,
       "emptied_alerted": false,
       "last_batch": 1795516449.4705803,
-      "_eq_checked": 1795963941.9682553
+      "_eq_checked": 1795967116.3910906
     },
     "0x015354106478dda69c4aae3c0cf801290b738052": {
       "label": "\u2b50 Top 1 \u00b7 BTC/ZEC short-seller",
@@ -27,17 +27,17 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516449.8419685,
-      "_eq_checked": 1795963942.5196536
+      "_eq_checked": 1795967116.8040442
     },
     "0xfce053a5e461683454bf37ad66d20344c0e3f4c0": {
       "label": "\u2b50 Top 2 \u00b7 BTC trader",
-      "last_fill_ms": 1795950863804,
+      "last_fill_ms": 1795964728910,
       "last_ledger_ms": 1795512351354,
       "peak": 5740698.875993,
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.1910706,
-      "_eq_checked": 1795963943.0100703
+      "_eq_checked": 1795967117.2637012
     },
     "0x9c16bc8f1104e4d2f72267eb981fa12de7cc4a6f": {
       "label": "\u2b50 Top 3 \u00b7 SOL/BTC/ETH",
@@ -47,17 +47,17 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.5981991,
-      "_eq_checked": 1795963943.5569448
+      "_eq_checked": 1795967117.660363
     },
     "0xf899937184168b1d9dee75acbaa3fef0f52888db": {
       "label": "\u2b50 Top 4 \u00b7 SOL/BTC/ETH short-seller",
       "last_fill_ms": 1795941198576,
-      "last_ledger_ms": 1795878023430,
+      "last_ledger_ms": 1795964482359,
       "peak": 1055404.992628,
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.9792168,
-      "_eq_checked": 1795963944.0341945
+      "_eq_checked": 1795967118.2199423
     },
     "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
       "label": "\u2b50 Top 5 \u00b7 big ETH/BTC whale",
@@ -67,7 +67,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.318747,
-      "_eq_checked": 1795963944.4410667
+      "_eq_checked": 1795967118.7113352
     },
     "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
       "label": "\ud83c\udfc5 Pro A",
@@ -78,7 +78,7 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.6823134,
-      "_eq_checked": 1795963944.9855711
+      "_eq_checked": 1795967119.2441697
     },
     "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1": {
       "label": "\ud83c\udfc5 Pro D \u00b7 Loco (very active)",
@@ -89,7 +89,7 @@
       "batch": true,
       "emptied_alerted": false,
       "last_batch": 1795514754.8439355,
-      "_eq_checked": 1795963945.4765258,
+      "_eq_checked": 1795967119.7644675,
       "pending_since": 1795931404.6440742,
       "pending": []
     },
@@ -102,7 +102,7 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516452.9246094,
-      "_eq_checked": 1795963945.9077847
+      "_eq_checked": 1795967120.20352
     },
     "me": {
       "label": "\ud83d\udc5b Mini Wallet",
@@ -110,7 +110,7 @@
       "last_ledger_ms": 1795610022678,
       "peak": 441.161376,
       "follow": false,
-      "_eq_checked": 1795963946.4065814,
+      "_eq_checked": 1795967120.6443415,
       "emptied_alerted": false,
       "last_batch": 1795516453.2638187
     },
@@ -120,27 +120,27 @@
       "last_ledger_ms": 1795815448451,
       "peak": 10034381.266606,
       "follow": false,
-      "_eq_checked": 1795963946.812673,
+      "_eq_checked": 1795967121.0629854,
       "emptied_alerted": false
     },
     "0xd260b2216b735277da6771564a01c04856e78321": {
       "label": "\ud83c\udfc5 Pro F \u00b7 Tom Riddle (active)",
       "last_fill_ms": 1795815448451,
       "last_ledger_ms": 1795815448451,
-      "peak": 12479306.612693,
+      "peak": 12480412.97173,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1795963880.5943155,
+      "_eq_checked": 1795967054.9815505,
       "emptied_alerted": false
     },
     "0x8f25818ff64be1abee91abca70c306b33b602062": {
       "label": "\ud83c\udfc5 Pro G \u00b7 steady BTC",
       "last_fill_ms": 1795815448451,
       "last_ledger_ms": 1795815448451,
-      "peak": 1131991.92106,
+      "peak": 1133061.078251,
       "follow": false,
       "batch": false,
-      "_eq_checked": 1795963880.9985592,
+      "_eq_checked": 1795967055.4990134,
       "emptied_alerted": false
     }
   },
