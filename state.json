@@ -8,7 +8,7 @@
       "peak": 14734572.39232,
       "emptied_alerted": false,
       "last_batch": 1795516449.0674531,
-      "_eq_checked": 1796305512.5074613
+      "_eq_checked": 1796308107.5820396
     },
     "0x89da4baec446f35a1cbe17a9d1ee5c70b05ee43f": {
       "label": "old wallet",
@@ -17,7 +17,7 @@
       "peak": 0.268089,
       "emptied_alerted": false,
       "last_batch": 1795516449.4705803,
-      "_eq_checked": 1796305578.8927085
+      "_eq_checked": 1796308174.07858
     },
     "0x015354106478dda69c4aae3c0cf801290b738052": {
       "label": "\u2b50 Top 1 \u00b7 BTC/ZEC short-seller",
@@ -27,17 +27,17 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516449.8419685,
-      "_eq_checked": 1796305579.3398867
+      "_eq_checked": 1796308174.6422791
     },
     "0xfce053a5e461683454bf37ad66d20344c0e3f4c0": {
       "label": "\u2b50 Top 2 \u00b7 BTC trader",
-      "last_fill_ms": 1796285782381,
+      "last_fill_ms": 1796306269911,
       "last_ledger_ms": 1796291800077,
       "peak": 5898513.5748,
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.1910706,
-      "_eq_checked": 1796305384.4007576
+      "_eq_checked": 1796308568.226856
     },
     "0x9c16bc8f1104e4d2f72267eb981fa12de7cc4a6f": {
       "label": "\u2b50 Top 3 \u00b7 SOL/BTC/ETH",
@@ -47,7 +47,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.5981991,
-      "_eq_checked": 1796305190.1576827
+      "_eq_checked": 1796308437.06434
     },
     "0xf899937184168b1d9dee75acbaa3fef0f52888db": {
       "label": "\u2b50 Top 4 \u00b7 SOL/BTC/ETH short-seller",
@@ -57,7 +57,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.9792168,
-      "_eq_checked": 1796305514.959737
+      "_eq_checked": 1796308109.7300344
     },
     "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
       "label": "\u2b50 Top 5 \u00b7 big ETH/BTC whale",
@@ -67,7 +67,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.318747,
-      "_eq_checked": 1796305053.4045868
+      "_eq_checked": 1796308306.7939274
     },
     "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
       "label": "\ud83c\udfc5 Pro A",
@@ -78,49 +78,29 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.6823134,
-      "_eq_checked": 1796305581.2649527
+      "_eq_checked": 1796308176.5856214
     },
     "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1": {
       "label": "\ud83c\udfc5 Pro D \u00b7 Loco (very active)",
-      "last_fill_ms": 1796303866962,
+      "last_fill_ms": 1796307183476,
       "last_ledger_ms": 1796300277461,
       "peak": 896557.339905,
       "follow": false,
       "batch": true,
       "emptied_alerted": false,
       "last_batch": 1795514754.8439355,
-      "_eq_checked": 1796305516.1166317,
-      "pending_since": 1796303166.7210994,
+      "_eq_checked": 1796308111.079765,
+      "pending_since": 1796307194.539646,
       "pending": [
         {
-          "sz": 1.0010000000000001,
-          "ntl": 51955.904,
-          "pnl": 0.0,
-          "fee": 0.0003603594,
-          "t": 1796303134765,
-          "start": 0.0,
+          "sz": 1.00063,
+          "ntl": 53508.36131999997,
+          "pnl": 1552.95788601,
+          "fee": 33.71026762,
+          "t": 1796307183476,
+          "start": 1.0006396406,
           "coin": "@142",
-          "d": "Buy"
-        },
-        {
-          "sz": 15.0,
-          "ntl": 22987.5,
-          "pnl": 13.542602,
-          "fee": 9.309936,
-          "t": 1796303780832,
-          "start": 15.0,
-          "coin": "ETH",
-          "d": "Close Long"
-        },
-        {
-          "sz": 0.5,
-          "ntl": 26058.5,
-          "pnl": -211.25,
-          "fee": 10.553691,
-          "t": 1796303866962,
-          "start": 1.0,
-          "coin": "BTC",
-          "d": "Close Long"
+          "d": "Sell"
         }
       ]
     },
@@ -133,15 +113,15 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516452.9246094,
-      "_eq_checked": 1796305321.0376005
+      "_eq_checked": 1796308570.5153594
     },
     "me": {
       "label": "\ud83d\udc5b Mini Wallet",
-      "last_fill_ms": 1796301105865,
+      "last_fill_ms": 1796306712652,
       "last_ledger_ms": 1795610022678,
       "peak": 948.822548,
       "follow": false,
-      "_eq_checked": 1796305126.0678277,
+      "_eq_checked": 1796308373.79624,
       "emptied_alerted": false,
       "last_batch": 1795516453.2638187
     },
@@ -151,7 +131,7 @@
       "last_ledger_ms": 1795815448451,
       "peak": 10352809.866381,
       "follow": false,
-      "_eq_checked": 1796305192.4574895,
+      "_eq_checked": 1796308439.8303664,
       "emptied_alerted": false
     },
     "0xd260b2216b735277da6771564a01c04856e78321": {
@@ -161,7 +141,7 @@
       "peak": 13200305.590725,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1796305257.3045611,
+      "_eq_checked": 1796308506.2621014,
       "emptied_alerted": false
     },
     "0x8f25818ff64be1abee91abca70c306b33b602062": {
@@ -171,7 +151,7 @@
       "peak": 1197927.246282,
       "follow": false,
       "batch": false,
-      "_eq_checked": 1796305517.792859,
+      "_eq_checked": 1796308113.114728,
       "emptied_alerted": false
     }
   },
