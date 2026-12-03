@@ -8,7 +8,7 @@
       "peak": 14734572.39232,
       "emptied_alerted": false,
       "last_batch": 1795516449.0674531,
-      "_eq_checked": 1796299715.662021
+      "_eq_checked": 1796302286.787819
     },
     "0x89da4baec446f35a1cbe17a9d1ee5c70b05ee43f": {
       "label": "old wallet",
@@ -17,7 +17,7 @@
       "peak": 0.268089,
       "emptied_alerted": false,
       "last_batch": 1795516449.4705803,
-      "_eq_checked": 1796299126.8044121
+      "_eq_checked": 1796302352.546212
     },
     "0x015354106478dda69c4aae3c0cf801290b738052": {
       "label": "\u2b50 Top 1 \u00b7 BTC/ZEC short-seller",
@@ -27,7 +27,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516449.8419685,
-      "_eq_checked": 1796299127.3232493
+      "_eq_checked": 1796302352.9961548
     },
     "0xfce053a5e461683454bf37ad66d20344c0e3f4c0": {
       "label": "\u2b50 Top 2 \u00b7 BTC trader",
@@ -37,27 +37,27 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.1910706,
-      "_eq_checked": 1796299586.8464005
+      "_eq_checked": 1796302158.4811845
     },
     "0x9c16bc8f1104e4d2f72267eb981fa12de7cc4a6f": {
       "label": "\u2b50 Top 3 \u00b7 SOL/BTC/ETH",
       "last_fill_ms": 1796077514919,
       "last_ledger_ms": 1795453951456,
-      "peak": 1303745.962527,
+      "peak": 1323200.629907,
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.5981991,
-      "_eq_checked": 1796299128.159991
+      "_eq_checked": 1796302353.766712
     },
     "0xf899937184168b1d9dee75acbaa3fef0f52888db": {
       "label": "\u2b50 Top 4 \u00b7 SOL/BTC/ETH short-seller",
       "last_fill_ms": 1796283481120,
       "last_ledger_ms": 1796223627412,
-      "peak": 1197263.563847,
+      "peak": 1232984.239597,
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.9792168,
-      "_eq_checked": 1796299717.6425877
+      "_eq_checked": 1796302288.7620757
     },
     "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
       "label": "\u2b50 Top 5 \u00b7 big ETH/BTC whale",
@@ -67,7 +67,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.318747,
-      "_eq_checked": 1796299259.5129185
+      "_eq_checked": 1796302484.0093627
     },
     "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
       "label": "\ud83c\udfc5 Pro A",
@@ -78,18 +78,18 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.6823134,
-      "_eq_checked": 1796299129.5093493
+      "_eq_checked": 1796302354.8316894
     },
     "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1": {
       "label": "\ud83c\udfc5 Pro D \u00b7 Loco (very active)",
-      "last_fill_ms": 1796299377956,
-      "last_ledger_ms": 1796291317390,
+      "last_fill_ms": 1796302512104,
+      "last_ledger_ms": 1796300277461,
       "peak": 896557.339905,
       "follow": false,
       "batch": true,
       "emptied_alerted": false,
       "last_batch": 1795514754.8439355,
-      "_eq_checked": 1796299719.0997303,
+      "_eq_checked": 1796302289.9271252,
       "pending_since": 1796299392.796413,
       "pending": [
         {
@@ -101,27 +101,177 @@
           "start": 2000.0,
           "coin": "xyz:NVDA",
           "d": "Open Long"
+        },
+        {
+          "sz": 500.0,
+          "ntl": 29010.5,
+          "pnl": 0.0,
+          "fee": 3.916417,
+          "t": 1796299724029,
+          "start": 4000.0,
+          "coin": "HYPE",
+          "d": "Open Long"
+        },
+        {
+          "sz": 1005.0,
+          "ntl": 58712.0145600255,
+          "pnl": 0.0,
+          "fee": 0.63314983,
+          "t": 1796300319526,
+          "start": 0.00618696,
+          "coin": "@107",
+          "d": "Buy"
+        },
+        {
+          "sz": 95779.0,
+          "ntl": 6426.866679,
+          "pnl": 0.0,
+          "fee": 34.48043,
+          "t": 1796300497485,
+          "start": 0.0,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 524.0,
+          "ntl": 35.160923999999994,
+          "pnl": 0.0,
+          "fee": 0.18863,
+          "t": 1796300558684,
+          "start": 95744.51957,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 739.0,
+          "ntl": 49.587638999999996,
+          "pnl": 0.0,
+          "fee": 0.26602,
+          "t": 1796300651032,
+          "start": 96268.33094,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 932.0,
+          "ntl": 62.538132,
+          "pnl": 0.0,
+          "fee": 0.33551,
+          "t": 1796300831006,
+          "start": 97007.06492,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 3136.0,
+          "ntl": 210.428736,
+          "pnl": 0.0,
+          "fee": 1.12893,
+          "t": 1796300891035,
+          "start": 97938.72941,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 0.5,
+          "ntl": 25960.0,
+          "pnl": 0.0,
+          "fee": 3.504599,
+          "t": 1796300944645,
+          "start": 0.5,
+          "coin": "BTC",
+          "d": "Open Long"
+        },
+        {
+          "sz": 587.0,
+          "ntl": 39.38828699999999,
+          "pnl": 0.0,
+          "fee": 0.2113,
+          "t": 1796300981018,
+          "start": 101073.60048,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 500.0,
+          "ntl": 29024.84391,
+          "pnl": 0.0,
+          "fee": 11.755053,
+          "t": 1796301110978,
+          "start": 4500.0,
+          "coin": "HYPE",
+          "d": "Open Long"
+        },
+        {
+          "sz": 140.0,
+          "ntl": 9.394139999999998,
+          "pnl": 0.0,
+          "fee": 0.05039,
+          "t": 1796301161032,
+          "start": 101660.38918,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 2566.0,
+          "ntl": 172.18116599999996,
+          "pnl": 0.0,
+          "fee": 0.92374,
+          "t": 1796301311022,
+          "start": 101800.33879,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 3095.0,
+          "ntl": 207.677595,
+          "pnl": 0.0,
+          "fee": 1.11418,
+          "t": 1796301371059,
+          "start": 104365.41505,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 93502.0,
+          "ntl": 6274.077702,
+          "pnl": 0.0,
+          "fee": 33.66067,
+          "t": 1796301394015,
+          "start": 107459.30087,
+          "coin": "PURR/USDC",
+          "d": "Buy"
+        },
+        {
+          "sz": 500.0,
+          "ntl": 28510.5,
+          "pnl": 0.0,
+          "fee": 3.8489150000000003,
+          "t": 1796302512104,
+          "start": 5000.0,
+          "coin": "HYPE",
+          "d": "Open Long"
         }
       ]
     },
     "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05": {
       "label": "\ud83c\udfc5 Pro E",
-      "last_fill_ms": 1796296841915,
+      "last_fill_ms": 1796299823890,
       "last_ledger_ms": 1795456648836,
       "peak": 30727237.490437,
       "follow": false,
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516452.9246094,
-      "_eq_checked": 1796299260.8057497
+      "_eq_checked": 1796302485.0571868
     },
     "me": {
       "label": "\ud83d\udc5b Mini Wallet",
-      "last_fill_ms": 1796295338653,
+      "last_fill_ms": 1796301105865,
       "last_ledger_ms": 1795610022678,
       "peak": 948.822548,
       "follow": false,
-      "_eq_checked": 1796299326.7776709,
+      "_eq_checked": 1796302550.798322,
       "emptied_alerted": false,
       "last_batch": 1795516453.2638187
     },
@@ -129,19 +279,19 @@
       "label": "\u2b50 Top 5b \u00b7 whale's new wallet",
       "last_fill_ms": 1795815448451,
       "last_ledger_ms": 1795815448451,
-      "peak": 10126775.493503,
+      "peak": 10352809.866381,
       "follow": false,
-      "_eq_checked": 1796299393.8715887,
+      "_eq_checked": 1796302615.621713,
       "emptied_alerted": false
     },
     "0xd260b2216b735277da6771564a01c04856e78321": {
       "label": "\ud83c\udfc5 Pro F \u00b7 Tom Riddle (active)",
       "last_fill_ms": 1795815448451,
-      "last_ledger_ms": 1796291657776,
+      "last_ledger_ms": 1796302006387,
       "peak": 13200305.590725,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1796299459.4781196,
+      "_eq_checked": 1796302680.5179877,
       "emptied_alerted": false
     },
     "0x8f25818ff64be1abee91abca70c306b33b602062": {
@@ -151,7 +301,7 @@
       "peak": 1197927.246282,
       "follow": false,
       "batch": false,
-      "_eq_checked": 1796299721.241039,
+      "_eq_checked": 1796302291.6835456,
       "emptied_alerted": false
     }
   },
