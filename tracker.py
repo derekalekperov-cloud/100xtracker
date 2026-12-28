@@ -40,6 +40,12 @@ PRO_TRADERS = {
     "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05": ("Pro E", False),
     "0xd260b2216b735277da6771564a01c04856e78321": ("Pro F · Tom Riddle (active)", True),
     "0x8f25818ff64be1abee91abca70c306b33b602062": ("Pro G · steady BTC", False),
+    "0x024294c53a69c1e6b39810b3fac87385752fffa1": ("Pro H · stock-perp whale (very active)", True),
+}
+# Wallets only you see: nothing about them goes to the subscriber channel.
+# Remove a line here to share that wallet with subscribers too.
+PRIVATE = {
+    "0x024294c53a69c1e6b39810b3fac87385752fffa1",
 }
 # Wallets we stopped tracking (removed from state.json on the next run).
 RETIRED = {
@@ -108,6 +114,11 @@ def wallets(state):
     if "last_fill_ms" in state:  # from the first version
         main["last_fill_ms"] = state.pop("last_fill_ms")
     return w
+
+
+def shared(key):
+    """True if subscribers may see this wallet (never the Mini Wallet or PRIVATE ones)."""
+    return key != MY_KEY and key not in PRIVATE
 
 
 def short(a):
@@ -222,9 +233,9 @@ def asset(coin):
         name = MARKETS.get(tick)
         if not name:
             try:
-                desc = (info({"type": "perpAnnotation", "coin": coin}, tries=1) or {}).get("description") or ""
-            except Exception:
-                desc = ""
+                desc = (info({"type": "perpAnnotation", "coin": coin}, tries=2) or {}).get("description") or ""
+            except Exception:  # e.g. rate limited: use the ticker now, look the name up again next time
+                return f"{html.escape(tick)} stock"
             m = re.search(r"references 1 (?:share of )?(.+?)(?:,? (?:Inc\.|Corp\.|Corporation|PBC|Ltd\.?|plc|N\.V\.|S\.A\.)| Class| common| ordinary| \()", desc)
             name = f"{html.escape(m.group(1).strip(' ,'))} stock" if m else f"{html.escape(tick)} stock"
     elif coin.startswith("@") or "/" in coin:
@@ -356,9 +367,10 @@ def paid_chat():
     return os.environ.get("PAID_CHAT_ID", "").strip()
 
 
-def send(text, kb=None, paid=False):
-    """Send to you; with paid=True also to the subscriber channel (if set up)."""
-    targets = [(None, text)] + ([(paid_chat(), public(text))] if paid and paid_chat() else [])
+def send(text, kb=None, paid=False, paid_text=None):
+    """Send to you; with paid=True also to the subscriber channel (if set up).
+    paid_text: a different version for subscribers, when yours has things they shouldn't see."""
+    targets = [(None, text)] + ([(paid_chat(), public(paid_text or text))] if paid and paid_chat() else [])
     for chat, body in targets:
         if DRY:
             extra = ("\n[" + "] [".join(b["text"] for r in kb for b in r) + "]") if kb else ""
@@ -469,8 +481,8 @@ def check_money(state, w):
     ups = info({"type": "userNonFundingLedgerUpdates", "user": me,
                 "startTime": ws["last_ledger_ms"] + 1})
     head = lambda icon, title: [f"{icon} <b>{title}</b>", sub(ws, me), LINE]
-    out = lambda lines, summary, kb=None: send("\n".join(lines + [LINE, key_info(summary), footer()]),
-                                              kb or buttons(me), paid=KEY != MY_KEY)
+    out = lambda lines, summary, kb=None, paid=True: send("\n".join(lines + [LINE, key_info(summary), footer()]),
+                                                         kb or buttons(me), paid=paid and shared(KEY))
     for u in sorted(ups, key=lambda u: u["time"]):
         d = u["delta"]; t = d["type"]
         amt = float(d.get("usdcValue") or d.get("usdc") or d.get("amount") or 0)
@@ -491,7 +503,8 @@ def check_money(state, w):
                 elif dest in state["wallets"]:
                     out(head("↔️", f"INTERNAL MOVE · {usd(amt)}") + [
                         f"➡️ To: <b>{state['wallets'][dest]['label']}</b> <code>{short(dest)}</code>"],
-                        f"Money moved between two wallets you already track. Nothing new to follow.")
+                        f"Money moved between two wallets you already track. Nothing new to follow.",
+                        paid=shared(dest))  # don't reveal a private wallet as the destination
                 elif not ws.get("follow", True):
                     out(head("↗️", f"SENT OUT · {usd(amt)}") + [f"➡️ To: <code>{dest}</code>"],
                         f"{who(ws)} sent {usd(amt)} to another wallet (not auto-followed for this trader).",
@@ -527,6 +540,28 @@ def check_money(state, w):
 
 
 BIG_MOVE = 100_000  # busy wallets: moves at least this size are sent instantly, smaller ones wait for the recap
+BIG_MOVES = {  # wallets whose usual trade size needs a higher bar
+    "0x024294c53a69c1e6b39810b3fac87385752fffa1": 250_000,  # $100k would mean up to ~30 instant alerts a day
+}
+RECAP_LINES = 40   # recaps longer than this are added up per market
+RECAP_MERGED = 15  # ...and show only the biggest totals
+
+
+def big_move():
+    return BIG_MOVES.get(KEY, BIG_MOVE)
+
+
+def merge_moves(pending):
+    """Add up moves of the same kind in the same market, biggest total first."""
+    m = {}
+    for p in pending:
+        k = (p["coin"], p["d"])
+        if k not in m:
+            m[k] = dict(p)
+        else:
+            for f in ("sz", "ntl", "pnl", "fee"):
+                m[k][f] += p[f]
+    return sorted(m.values(), key=lambda p: -p["ntl"])
 
 
 def trade_card(ws, coin, d, v, snap):
@@ -546,27 +581,36 @@ def trade_card(ws, coin, d, v, snap):
         lines.append(field("✅" if res >= 0 else "❌", "Profit" if res >= 0 else "Loss", usd(abs(res))))
     lines += [LINE, f"🛡 <b>Risk: {RISK[level]}</b>"] + flags
     lines += [key_info(trade_summary(ws, d, coin, v, level, facts, snap)), footer()]
-    send("\n".join(lines), buttons(WALLET, coin), paid=KEY != MY_KEY)
+    send("\n".join(lines), buttons(WALLET, coin), paid=shared(KEY))
 
 
 def send_recap(ws, pending):
     """One message with a busy wallet's small moves from the last hour."""
     snap = snapshot()
     realized = sum(p["pnl"] for p in pending)
+    rows, rest = pending, []
+    if len(pending) > RECAP_LINES:
+        merged = merge_moves(pending)
+        rows, rest = merged[:RECAP_MERGED], merged[RECAP_MERGED:]
     lines = [f"🗂 <b>HOURLY RECAP · {len(pending)} small moves</b>", sub(ws, WALLET),
-             f"<i>Moves under {usd(BIG_MOVE)}. Bigger ones were sent to you instantly.</i>", LINE]
-    for p in pending:
+             f"<i>Moves under {usd(big_move())}. Bigger ones were sent to you instantly.</i>"]
+    if rows is not pending:
+        lines.append("<i>Added up per market, biggest first.</i>")
+    lines.append(LINE)
+    for p in rows:
         icon, _, _, verb = describe(p["d"], p["coin"], p, snap)
         res = ""
         if "Close" in p["d"] or ">" in p["d"]:
             res = f" · {'profit' if p['pnl'] >= 0 else 'loss'} {usd(abs(p['pnl']))}"
         lines.append(f"{icon} {verb} <b>{usd(p['ntl'])}</b> of {asset(p['coin'])} at {px(p['ntl']/p['sz'])}{res}")
+    if rest:
+        lines.append(f"➕ {len(rest)} smaller totals worth {usd(sum(p['ntl'] for p in rest))}")
     lines += [LINE, field("💰", "Account", usd(snap["acct"])), field("📆", "30d PnL", usd(snap["pnl_month"]))]
-    coins = sorted({asset(p["coin"]) for p in pending})
-    lines.append(key_info(f"{who(ws)} made {len(pending)} small moves this hour ({', '.join(coins)}). "
+    coins = sorted({asset(p["coin"]) for p in rows[:5]}) if rest else sorted({asset(p["coin"]) for p in rows})
+    lines.append(key_info(f"{who(ws)} made {len(pending)} small moves this hour ({'mostly ' if rest else ''}{', '.join(coins)}). "
                           f"Cashed-out result: {usd(realized)}."))
     lines.append(footer())
-    send("\n".join(lines), buttons(WALLET), paid=KEY != MY_KEY)
+    send("\n".join(lines), buttons(WALLET), paid=shared(KEY))
 
 
 def check_trades(state):
@@ -579,7 +623,7 @@ def check_trades(state):
     if fills:
         snap = snapshot()
         for (coin, d), v in sorted(group(fills).items(), key=lambda kv: kv[1]["t"]):
-            if batch and v["ntl"] < BIG_MOVE:
+            if batch and v["ntl"] < big_move():
                 if not ws.get("pending"):
                     ws["pending_since"] = time.time()  # the hour starts with the first small move
                 ws.setdefault("pending", []).append(dict(v, coin=coin, d=d))
@@ -587,7 +631,7 @@ def check_trades(state):
                 trade_card(ws, coin, d, v, snap)
         ws["last_fill_ms"] = max(f["time"] for f in fills)
     if batch and ws.get("pending") and time.time() - ws.get("pending_since", 0) >= 3600:
-        send_recap(ws, ws["pending"][-40:])
+        send_recap(ws, ws["pending"])
         ws["pending"] = []
 
 
@@ -631,7 +675,7 @@ def daily(state):
         summ = f"{who(ws)} has no open bets. "
     summ += (f"{len(g)} trades in the last 24h, cashed-out result {usd(realized)}." if fills else "No trades in the last 24h.")
     lines += [LINE, key_info(summ), footer()]
-    send("\n".join(lines), buttons(WALLET), paid=KEY != MY_KEY)
+    send("\n".join(lines), buttons(WALLET), paid=shared(KEY))
 
 
 # Fun, fictional nicknames (no real people). key -> (badge, nickname, short tag)
@@ -648,6 +692,7 @@ NICKNAMES = {
     "0x2312171890250347dbf1b082bdf7950504909e92": ("🏅", "William", "Long-time pro"),
     "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1": ("🏅", "Jack", "Long-time pro"),
     "0x8af700ba841f30e0a3fcb0ee4c4a9d223e1efa05": ("🏅", "Derek", "Long-time pro"),
+    "0x024294c53a69c1e6b39810b3fac87385752fffa1": ("🏅", "Victor", "Stock whale"),
     "me": ("👛", "Mini Wallet", "your wallet"),
 }
 
@@ -731,6 +776,45 @@ def weekly_chart(rows):
     return buf.getvalue()
 
 
+def weekly_caption(traders):
+    """Lines of the weekly report caption for these wallets."""
+    ranked = sorted(traders, key=lambda r: -r["ret"])
+    up = sum(r["w"] > 0 for r in traders)
+    total = sum(r["w"] for r in traders)
+    medal = ["🥇", "🥈", "🥉"]
+    cap = [f"📅 <b>WEEKLY REPORT · {madrid_now():%d %b}</b>", "",
+           f"⚡ <b>{up} of {len(traders)}</b> traders were green · combined <b>{usd(total)}</b>", ""]
+    cap += [f"{medal[i]} {r['name']}  <b>{r['ret']:+.1f}%</b> ({usd(r['w'])})" for i, r in enumerate(ranked[:3])]
+    if ranked and ranked[-1]["ret"] < 0:
+        cap.append(f"💀 {ranked[-1]['name']}  <b>{ranked[-1]['ret']:+.1f}%</b> ({usd(ranked[-1]['w'])})")
+    return cap
+
+
+def open_bets(traders):
+    """The 'open bets right now' message for these wallets."""
+    bets = [(r, p) for r in traders for p in r["pos"]]
+    longs = sum(float(p["szi"]) > 0 for _, p in bets)
+    shorts = len(bets) - longs
+    coins = defaultdict(int)
+    for _, p in bets:
+        coins[p["coin"]] += 1
+    mood = "betting UP 🐂" if longs > shorts * 1.5 else "betting DOWN 🐻" if shorts > longs * 1.5 else "split ⚖️"
+    lines = ["📂 <b>OPEN BETS RIGHT NOW</b>", LINE,
+             f"🟢 <b>{longs}</b> betting UP · 🔴 <b>{shorts}</b> betting DOWN → crowd is <b>{mood}</b>"]
+    if coins:
+        lines.append("🔥 Most popular: " + " · ".join(f"{asset(c)} ({n})" for c, n in
+                                                   sorted(coins.items(), key=lambda kv: -kv[1])[:3]))
+    lines += ["", "<b>Biggest bets</b>"]
+    for r, p in sorted(bets, key=lambda rp: -abs(float(rp[1]["positionValue"])))[:5]:
+        long = float(p["szi"]) > 0
+        lines.append(f"{'🟢' if long else '🔴'} {r['name']} · <b>{usd(p['positionValue'])}</b> on {asset(p['coin'])} "
+                     f"going {'UP' if long else 'DOWN'} ({p['leverage']['value']}x)")
+    if not bets:
+        lines.append("Nobody has an open position.")
+    lines += [LINE, footer()]
+    return "\n".join(lines)
+
+
 def weekly(state):
     """Weekly report: a PnL chart (photo) with a short caption, then one 'open bets' message."""
     global WALLET, KEY
@@ -759,21 +843,14 @@ def weekly(state):
         start = r["acct"] - r["w"]
         r["ret"] = r["w"] / start * 100 if start > 1 else 0.0
     traders = [r for r in rows if r["key"] != MY_KEY]
-    ranked = sorted(traders, key=lambda r: -r["ret"])
-    up = sum(r["w"] > 0 for r in traders)
-    total = sum(r["w"] for r in traders)
-    medal = ["🥇", "🥈", "🥉"]
-    cap = [f"📅 <b>WEEKLY REPORT · {madrid_now():%d %b}</b>", "",
-           f"⚡ <b>{up} of {len(traders)}</b> traders were green · combined <b>{usd(total)}</b>", ""]
-    cap += [f"{medal[i]} {r['name']}  <b>{r['ret']:+.1f}%</b> ({usd(r['w'])})" for i, r in enumerate(ranked[:3])]
-    if ranked and ranked[-1]["ret"] < 0:
-        cap.append(f"💀 {ranked[-1]['name']}  <b>{ranked[-1]['ret']:+.1f}%</b> ({usd(ranked[-1]['w'])})")
+    public_rows = [r for r in traders if shared(r["key"])]
     me = next((r for r in rows if r["key"] == MY_KEY), None)
-    sub_cap = public("\n".join(cap))  # subscribers never see your Mini Wallet
+    cap = weekly_caption(traders)
+    sub_cap = public("\n".join(weekly_caption(public_rows)))  # no Mini Wallet, no private wallets
     if me:
         cap += ["", f"👛 Mini Wallet: <b>{me['ret']:+.1f}%</b> ({usd(me['w'])}) this week · balance {usd(me['acct'])}"]
     for chat, chart_rows, text in [(None, rows, "\n".join(cap))] + (
-            [(paid_chat(), traders, sub_cap)] if paid_chat() else []):
+            [(paid_chat(), public_rows, sub_cap)] if paid_chat() and public_rows else []):
         try:
             send_photo(weekly_chart(chart_rows), text, chat=chat)
         except Exception as e:  # no matplotlib / photo failed: still send the text
@@ -783,27 +860,7 @@ def weekly(state):
             else:
                 tg("sendMessage", {"text": text, "parse_mode": "HTML"}, chat=chat)
     # second message: where the money is positioned now
-    bets = [(r, p) for r in traders for p in r["pos"]]
-    longs = sum(float(p["szi"]) > 0 for _, p in bets)
-    shorts = len(bets) - longs
-    coins = defaultdict(int)
-    for _, p in bets:
-        coins[p["coin"]] += 1
-    mood = "betting UP 🐂" if longs > shorts * 1.5 else "betting DOWN 🐻" if shorts > longs * 1.5 else "split ⚖️"
-    lines = ["📂 <b>OPEN BETS RIGHT NOW</b>", LINE,
-             f"🟢 <b>{longs}</b> betting UP · 🔴 <b>{shorts}</b> betting DOWN → crowd is <b>{mood}</b>"]
-    if coins:
-        lines.append("🔥 Most popular: " + " · ".join(f"{asset(c)} ({n})" for c, n in
-                                                   sorted(coins.items(), key=lambda kv: -kv[1])[:3]))
-    lines += ["", "<b>Biggest bets</b>"]
-    for r, p in sorted(bets, key=lambda rp: -abs(float(rp[1]["positionValue"])))[:5]:
-        long = float(p["szi"]) > 0
-        lines.append(f"{'🟢' if long else '🔴'} {r['name']} · <b>{usd(p['positionValue'])}</b> on {asset(p['coin'])} "
-                     f"going {'UP' if long else 'DOWN'} ({p['leverage']['value']}x)")
-    if not bets:
-        lines.append("Nobody has an open position.")
-    lines += [LINE, footer()]
-    send("\n".join(lines), paid=True)
+    send(open_bets(traders), paid=bool(public_rows), paid_text=open_bets(public_rows))
 
 
 def weekly_due(st):
@@ -865,11 +922,11 @@ def health(st, errors, total):
 
 def briefing(st):
     """Midday briefing for subscribers: every tracked wallet's open bets and 7-day result.
-    Facts only. Never includes the Mini Wallet."""
+    Facts only. Never includes the Mini Wallet or private wallets."""
     global WALLET, KEY
     order = []
     for key, ws in wallets(st).items():
-        if key == MY_KEY:
+        if not shared(key):
             continue
         WALLET = KEY = key
         try:
@@ -980,7 +1037,7 @@ if __name__ == "__main__":
                 rows.append(f"⚠️ {ws.get('label', key)}: couldn't read ({e!r})")
         send("\n".join(["🩺 <b>BOT STATUS</b>", LINE, *rows, LINE,
                          "✅ Watching every wallet every minute. Trades alert within 1–2 min; "
-                         "Jack's moves under $100k come as an hourly recap.", footer()]))
+                         "Busy wallets' smaller moves come as an hourly recap.", footer()]))
         sys.exit(0)
     if "--preview" in sys.argv and ("briefing" in sys.argv or "briefing-me" in sys.argv):
         text = briefing(st)
