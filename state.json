@@ -8,7 +8,7 @@
       "peak": 14734572.39232,
       "emptied_alerted": false,
       "last_batch": 1795516449.0674531,
-      "_eq_checked": 1798573155.275794
+      "_eq_checked": 1798576224.2221982
     },
     "0x89da4baec446f35a1cbe17a9d1ee5c70b05ee43f": {
       "label": "old wallet",
@@ -17,7 +17,7 @@
       "peak": 870000.015161,
       "emptied_alerted": false,
       "last_batch": 1795516449.4705803,
-      "_eq_checked": 1798573155.9429498
+      "_eq_checked": 1798576225.0890028
     },
     "0x015354106478dda69c4aae3c0cf801290b738052": {
       "label": "\u2b50 Top 1 \u00b7 BTC/ZEC short-seller",
@@ -27,7 +27,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516449.8419685,
-      "_eq_checked": 1798573156.6677046
+      "_eq_checked": 1798576225.8273654
     },
     "0xfce053a5e461683454bf37ad66d20344c0e3f4c0": {
       "label": "\u2b50 Top 2 \u00b7 BTC trader",
@@ -37,7 +37,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.1910706,
-      "_eq_checked": 1798573222.614605
+      "_eq_checked": 1798576293.911146
     },
     "0x9c16bc8f1104e4d2f72267eb981fa12de7cc4a6f": {
       "label": "\u2b50 Top 3 \u00b7 SOL/BTC/ETH",
@@ -47,7 +47,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.5981991,
-      "_eq_checked": 1798573223.3119655
+      "_eq_checked": 1798576294.7309713
     },
     "0xf899937184168b1d9dee75acbaa3fef0f52888db": {
       "label": "\u2b50 Top 4 \u00b7 SOL/BTC/ETH short-seller",
@@ -57,7 +57,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.9792168,
-      "_eq_checked": 1798573424.1528847
+      "_eq_checked": 1798576500.1329515
     },
     "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
       "label": "\u2b50 Top 5 \u00b7 big ETH/BTC whale",
@@ -67,7 +67,7 @@
       "follow": false,
       "emptied_alerted": true,
       "last_batch": 1795516451.318747,
-      "_eq_checked": 1798573224.3345954
+      "_eq_checked": 1798576295.8974912
     },
     "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
       "label": "\ud83c\udfc5 Pro A",
@@ -78,7 +78,7 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.6823134,
-      "_eq_checked": 1798573225.0063636
+      "_eq_checked": 1798576296.4601347
     },
     "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1": {
       "label": "\ud83c\udfc5 Pro D \u00b7 Loco (very active)",
@@ -89,7 +89,7 @@
       "batch": true,
       "emptied_alerted": false,
       "last_batch": 1795514754.8439355,
-      "_eq_checked": 1798573225.5483546,
+      "_eq_checked": 1798576297.0274606,
       "pending_since": 1798564689.1888556,
       "pending": []
     },
@@ -102,7 +102,7 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516452.9246094,
-      "_eq_checked": 1798573226.2402778
+      "_eq_checked": 1798576297.7455788
     },
     "me": {
       "label": "\ud83d\udc5b Mini Wallet",
@@ -110,7 +110,7 @@
       "last_ledger_ms": 1796665661359,
       "peak": 948.822548,
       "follow": false,
-      "_eq_checked": 1798573226.9066374,
+      "_eq_checked": 1798576298.4772916,
       "emptied_alerted": false,
       "last_batch": 1795516453.2638187
     },
@@ -120,7 +120,7 @@
       "last_ledger_ms": 1796401842567,
       "peak": 11982390.813425,
       "follow": false,
-      "_eq_checked": 1798573227.4975417,
+      "_eq_checked": 1798576299.0716293,
       "emptied_alerted": true
     },
     "0xd260b2216b735277da6771564a01c04856e78321": {
@@ -130,7 +130,7 @@
       "peak": 13200305.590725,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1798573227.9955635,
+      "_eq_checked": 1798576299.6717691,
       "emptied_alerted": true,
       "pending_since": 1797979399.4795954,
       "pending": []
@@ -142,108 +142,38 @@
       "peak": 1220296.493431,
       "follow": false,
       "batch": false,
-      "_eq_checked": 1798573228.877295,
+      "_eq_checked": 1798576300.3654642,
       "emptied_alerted": false
     },
     "0x024294c53a69c1e6b39810b3fac87385752fffa1": {
       "label": "\ud83c\udfc5 Pro H \u00b7 stock-perp whale (very active)",
-      "last_fill_ms": 1798573552594,
+      "last_fill_ms": 1798576629291,
       "last_ledger_ms": 1798450159449,
       "peak": 30926498.108303,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1798573229.3760552,
+      "_eq_checked": 1798576301.2653804,
       "emptied_alerted": false,
-      "pending_since": 1798572961.8790014,
+      "pending_since": 1798576643.7406127,
       "pending": [
         {
-          "sz": 105.0,
-          "ntl": 9992.5644979965,
-          "pnl": -29.265502,
-          "fee": 0.629528,
-          "t": 1798572940850,
-          "start": 1851.646,
-          "coin": "xyz:COIN",
-          "d": "Close Long"
-        },
-        {
-          "sz": 2090.0,
-          "ntl": 12510.038080020799,
+          "sz": 5.616,
+          "ntl": 3999.96792,
           "pnl": 0.0,
-          "fee": 0.788129,
-          "t": 1798573012433,
-          "start": -17552.4,
-          "coin": "xyz:KORU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 3532.5,
-          "ntl": 21142.3742400032,
-          "pnl": 0.0,
-          "fee": 1.3319550000000002,
-          "t": 1798573061098,
-          "start": -19642.4,
-          "coin": "xyz:KORU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 1740.3,
-          "ntl": 10415.8791100084,
-          "pnl": 0.0,
-          "fee": 0.6561939999999999,
-          "t": 1798573227892,
-          "start": -23174.9,
-          "coin": "xyz:KORU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 66.0,
-          "ntl": 9933.66,
-          "pnl": 0.0,
-          "fee": 0.625819,
-          "t": 1798573335675,
-          "start": 298253.88,
-          "coin": "xyz:ANT",
-          "d": "Open Long"
-        },
-        {
-          "sz": 28.0,
-          "ntl": 20025.039999999997,
-          "pnl": 0.0,
-          "fee": 1.261576,
-          "t": 1798573410669,
-          "start": -98.0,
+          "fee": 0.251997,
+          "t": 1798576624143,
+          "start": -812.469,
           "coin": "xyz:MU",
           "d": "Open Short"
         },
         {
-          "sz": 198.0,
-          "ntl": 29886.12,
-          "pnl": 7604.883,
-          "fee": 1.8828230000000001,
-          "t": 1798573415785,
-          "start": 298319.88,
-          "coin": "xyz:ANT",
-          "d": "Close Long"
-        },
-        {
-          "sz": 80.53,
-          "ntl": 12169.178899999999,
-          "pnl": 3107.017205,
-          "fee": 0.7666569999999999,
-          "t": 1798573490574,
-          "start": 298121.88,
-          "coin": "xyz:ANT",
-          "d": "Close Long"
-        },
-        {
-          "sz": 834.0,
-          "ntl": 5000.36376,
+          "sz": 1.469,
+          "ntl": 205.74814,
           "pnl": 0.0,
-          "fee": 0.315021,
-          "t": 1798573552594,
-          "start": -24915.2,
-          "coin": "xyz:KORU",
+          "fee": 0.012962,
+          "t": 1798576629291,
+          "start": -133397.091,
+          "coin": "xyz:NVDA",
           "d": "Open Short"
         }
       ]
