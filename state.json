@@ -8,7 +8,7 @@
       "peak": 14734572.39232,
       "emptied_alerted": false,
       "last_batch": 1795516449.0674531,
-      "_eq_checked": 1798624079.9356966
+      "_eq_checked": 1798627326.4244962
     },
     "0x89da4baec446f35a1cbe17a9d1ee5c70b05ee43f": {
       "label": "old wallet",
@@ -17,7 +17,7 @@
       "peak": 870000.015161,
       "emptied_alerted": false,
       "last_batch": 1795516449.4705803,
-      "_eq_checked": 1798624080.3253727
+      "_eq_checked": 1798627327.007509
     },
     "0x015354106478dda69c4aae3c0cf801290b738052": {
       "label": "\u2b50 Top 1 \u00b7 BTC/ZEC short-seller",
@@ -27,7 +27,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516449.8419685,
-      "_eq_checked": 1798624080.8397257
+      "_eq_checked": 1798627327.4878957
     },
     "0xfce053a5e461683454bf37ad66d20344c0e3f4c0": {
       "label": "\u2b50 Top 2 \u00b7 BTC trader",
@@ -37,7 +37,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.1910706,
-      "_eq_checked": 1798624146.157141
+      "_eq_checked": 1798627394.1441844
     },
     "0x9c16bc8f1104e4d2f72267eb981fa12de7cc4a6f": {
       "label": "\u2b50 Top 3 \u00b7 SOL/BTC/ETH",
@@ -47,7 +47,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.5981991,
-      "_eq_checked": 1798624146.526488
+      "_eq_checked": 1798627394.6611974
     },
     "0xf899937184168b1d9dee75acbaa3fef0f52888db": {
       "label": "\u2b50 Top 4 \u00b7 SOL/BTC/ETH short-seller",
@@ -57,7 +57,7 @@
       "follow": false,
       "emptied_alerted": false,
       "last_batch": 1795516450.9792168,
-      "_eq_checked": 1798624081.8236697
+      "_eq_checked": 1798627328.617554
     },
     "0x15a4f009bb324a3fb9e36137136b201e3fe0dfdb": {
       "label": "\u2b50 Top 5 \u00b7 big ETH/BTC whale",
@@ -67,7 +67,7 @@
       "follow": false,
       "emptied_alerted": true,
       "last_batch": 1795516451.318747,
-      "_eq_checked": 1798624147.2552865
+      "_eq_checked": 1798627395.4962065
     },
     "0x885989fd94d30c150e6eaf897090509bce4f6aa8": {
       "label": "\ud83c\udfc5 Pro A",
@@ -78,7 +78,7 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516451.6823134,
-      "_eq_checked": 1798624147.6270258
+      "_eq_checked": 1798627395.982892
     },
     "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1": {
       "label": "\ud83c\udfc5 Pro D \u00b7 Loco (very active)",
@@ -89,7 +89,7 @@
       "batch": true,
       "emptied_alerted": false,
       "last_batch": 1795514754.8439355,
-      "_eq_checked": 1798624148.008378,
+      "_eq_checked": 1798627396.644711,
       "pending_since": 1798607780.7666762,
       "pending": []
     },
@@ -102,7 +102,7 @@
       "batch": false,
       "emptied_alerted": false,
       "last_batch": 1795516452.9246094,
-      "_eq_checked": 1798624148.3920286
+      "_eq_checked": 1798627397.0833242
     },
     "me": {
       "label": "\ud83d\udc5b Mini Wallet",
@@ -110,7 +110,7 @@
       "last_ledger_ms": 1796665661359,
       "peak": 948.822548,
       "follow": false,
-      "_eq_checked": 1798624148.8556027,
+      "_eq_checked": 1798627397.637061,
       "emptied_alerted": false,
       "last_batch": 1795516453.2638187
     },
@@ -120,7 +120,7 @@
       "last_ledger_ms": 1796401842567,
       "peak": 11982390.813425,
       "follow": false,
-      "_eq_checked": 1798624149.446289,
+      "_eq_checked": 1798627398.1143875,
       "emptied_alerted": true
     },
     "0xd260b2216b735277da6771564a01c04856e78321": {
@@ -130,7 +130,7 @@
       "peak": 13200305.590725,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1798624149.9209816,
+      "_eq_checked": 1798627398.6403804,
       "emptied_alerted": true,
       "pending_since": 1797979399.4795954,
       "pending": []
@@ -142,308 +142,218 @@
       "peak": 1220296.493431,
       "follow": false,
       "batch": false,
-      "_eq_checked": 1798624150.2834914,
+      "_eq_checked": 1798627399.084761,
       "emptied_alerted": false
     },
     "0x024294c53a69c1e6b39810b3fac87385752fffa1": {
       "label": "\ud83c\udfc5 Pro H \u00b7 stock-perp whale (very active)",
-      "last_fill_ms": 1798624555857,
+      "last_fill_ms": 1798627589973,
       "last_ledger_ms": 1798450159449,
       "peak": 30926498.108303,
       "follow": false,
       "batch": true,
-      "_eq_checked": 1798624150.681832,
+      "_eq_checked": 1798627399.6244648,
       "emptied_alerted": false,
-      "pending_since": 1798622468.1839182,
+      "pending_since": 1798626216.3571875,
       "pending": [
         {
-          "sz": 410.0,
-          "ntl": 2499.196,
+          "sz": 652.1,
+          "ntl": 9248.541800013849,
           "pnl": 0.0,
-          "fee": 0.157449,
-          "t": 1798622409030,
-          "start": -115610.7,
-          "coin": "xyz:KORU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 26.0,
-          "ntl": 10025.08,
-          "pnl": -33.748,
-          "fee": 0.63158,
-          "t": 1798622486095,
-          "start": 4923.649,
-          "coin": "xyz:TSLA",
-          "d": "Close Long"
-        },
-        {
-          "sz": 236.92000000000002,
-          "ntl": 28103.0628,
-          "pnl": 0.0,
-          "fee": 1.77049,
-          "t": 1798622502232,
-          "start": 1447.4,
-          "coin": "xyz:SKHY",
-          "d": "Open Long"
-        },
-        {
-          "sz": 40.632,
-          "ntl": 3569.5796980001064,
-          "pnl": 0.0,
-          "fee": 0.224882,
-          "t": 1798622542417,
-          "start": -119.991,
-          "coin": "xyz:SNDK",
-          "d": "Open Short"
-        },
-        {
-          "sz": 168.0,
-          "ntl": 19922.8014000036,
-          "pnl": 0.0,
-          "fee": 1.255134,
-          "t": 1798622643117,
-          "start": 1684.32,
-          "coin": "xyz:SKHY",
-          "d": "Open Long"
-        },
-        {
-          "sz": 84.0,
-          "ntl": 9974.16,
-          "pnl": 0.0,
-          "fee": 0.628371,
-          "t": 1798622665571,
-          "start": 1852.32,
-          "coin": "xyz:SKHY",
-          "d": "Open Long"
-        },
-        {
-          "sz": 409.0,
-          "ntl": 2498.9082,
-          "pnl": -32.11877,
-          "fee": 0.157431,
-          "t": 1798622737449,
-          "start": -116020.7,
-          "coin": "xyz:KORU",
-          "d": "Close Short"
-        },
-        {
-          "sz": 140.5,
-          "ntl": 2000.4389999999999,
-          "pnl": -12.59161,
-          "fee": 0.126027,
-          "t": 1798622770435,
-          "start": -112090.2,
+          "fee": 0.582654,
+          "t": 1798626175546,
+          "start": -113335.8,
           "coin": "xyz:IREN",
+          "d": "Open Short"
+        },
+        {
+          "sz": 53.18,
+          "ntl": 2001.6952,
+          "pnl": -1.54222,
+          "fee": 0.126106,
+          "t": 1798626229605,
+          "start": -53.18,
+          "coin": "xyz:SOXL",
           "d": "Close Short"
         },
         {
-          "sz": 219.0,
-          "ntl": 9987.8082639948,
+          "sz": 96.7,
+          "ntl": 3724.74199999536,
+          "pnl": 130.313738,
+          "fee": 0.234657,
+          "t": 1798626254091,
+          "start": -392646.9,
+          "coin": "xyz:DRAM",
+          "d": "Close Short"
+        },
+        {
+          "sz": 239.5,
+          "ntl": 3399.7025,
           "pnl": 0.0,
-          "fee": 0.629228,
-          "t": 1798622804025,
-          "start": -77893.958,
-          "coin": "xyz:CRCL",
+          "fee": 0.214181,
+          "t": 1798626278867,
+          "start": -113987.9,
+          "coin": "xyz:IREN",
           "d": "Open Short"
         },
         {
-          "sz": 56.57,
-          "ntl": 4975.977906999093,
+          "sz": 224.1,
+          "ntl": 3178.41200000019,
           "pnl": 0.0,
-          "fee": 0.313485,
-          "t": 1798622829080,
-          "start": -160.623,
-          "coin": "xyz:SNDK",
+          "fee": 0.200237,
+          "t": 1798626333990,
+          "start": -114227.4,
+          "coin": "xyz:IREN",
           "d": "Open Short"
         },
         {
-          "sz": 114.0,
-          "ntl": 10025.4985719972,
+          "sz": 25.744,
+          "ntl": 2503.063376,
           "pnl": 0.0,
-          "fee": 0.631604,
-          "t": 1798622920097,
-          "start": -217.193,
-          "coin": "xyz:SNDK",
-          "d": "Open Short"
-        },
-        {
-          "sz": 48.978,
-          "ntl": 4769.979629999897,
-          "pnl": 0.0,
-          "fee": 0.300507,
-          "t": 1798623105780,
+          "fee": 0.157692,
+          "t": 1798626519323,
           "start": 0.0,
           "coin": "xyz:COIN",
           "d": "Open Short"
         },
         {
-          "sz": 41.582,
-          "ntl": 16012.273389999398,
-          "pnl": -74.88760600000002,
-          "fee": 1.0087709999999999,
-          "t": 1798623146461,
-          "start": 4897.649,
-          "coin": "xyz:TSLA",
-          "d": "Close Long"
-        },
-        {
-          "sz": 140.4,
-          "ntl": 2000.7,
-          "pnl": -14.267448,
-          "fee": 0.126044,
-          "t": 1798623162745,
-          "start": -111949.7,
-          "coin": "xyz:IREN",
-          "d": "Close Short"
-        },
-        {
-          "sz": 311.6,
-          "ntl": 4438.7650999938105,
-          "pnl": -30.129891999999998,
-          "fee": 0.27964,
-          "t": 1798623236612,
-          "start": -111809.3,
-          "coin": "xyz:IREN",
-          "d": "Close Short"
-        },
-        {
-          "sz": 114.0,
-          "ntl": 10013.333368999201,
+          "sz": 21.488,
+          "ntl": 3018.8491200000003,
           "pnl": 0.0,
-          "fee": 0.630836,
-          "t": 1798623359442,
-          "start": -331.193,
-          "coin": "xyz:SNDK",
+          "fee": 0.190185,
+          "t": 1798626665398,
+          "start": -135712.768,
+          "coin": "xyz:NVDA",
           "d": "Open Short"
         },
         {
-          "sz": 367.8,
-          "ntl": 2241.7909399906,
+          "sz": 142.1,
+          "ntl": 2016.8265000060799,
           "pnl": 0.0,
-          "fee": 0.14123,
-          "t": 1798623471423,
-          "start": -115611.7,
-          "coin": "xyz:KORU",
+          "fee": 0.12706,
+          "t": 1798626763006,
+          "start": -114451.5,
+          "coin": "xyz:IREN",
           "d": "Open Short"
-        },
-        {
-          "sz": 410.0,
-          "ntl": 2500.754,
-          "pnl": -27.8513,
-          "fee": 0.157547,
-          "t": 1798623491963,
-          "start": -115979.5,
-          "coin": "xyz:KORU",
-          "d": "Close Short"
         },
         {
           "sz": 109.0,
-          "ntl": 9998.3627800019,
-          "pnl": 171.72962,
-          "fee": 0.629895,
-          "t": 1798623760018,
-          "start": -34809.24,
+          "ntl": 9982.580729995501,
+          "pnl": 187.51167,
+          "fee": 0.628901,
+          "t": 1798626777703,
+          "start": -34591.24,
           "coin": "xyz:NBIS",
           "d": "Close Short"
         },
         {
-          "sz": 219.0,
-          "ntl": 9974.6896950063,
+          "sz": 45.73,
+          "ntl": 3901.5921399999997,
           "pnl": 0.0,
-          "fee": 0.628401,
-          "t": 1798623783172,
-          "start": -78112.958,
-          "coin": "xyz:CRCL",
-          "d": "Open Short"
+          "fee": 0.2458,
+          "t": 1798626801496,
+          "start": 960.27,
+          "coin": "xyz:BRENTOIL",
+          "d": "Open Long"
         },
         {
-          "sz": 411.0,
-          "ntl": 2502.0726800169,
-          "pnl": 0.0,
-          "fee": 0.15763,
-          "t": 1798623837090,
-          "start": -115569.5,
-          "coin": "xyz:KORU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 411.0,
-          "ntl": 2502.579,
-          "pnl": -23.56263,
-          "fee": 0.157662,
-          "t": 1798623887811,
-          "start": -115980.5,
-          "coin": "xyz:KORU",
+          "sz": 109.0,
+          "ntl": 9981.6282799949,
+          "pnl": 188.46412,
+          "fee": 0.628841,
+          "t": 1798626846301,
+          "start": -34482.24,
+          "coin": "xyz:NBIS",
           "d": "Close Short"
         },
         {
-          "sz": 410.0,
-          "ntl": 2499.439890017,
+          "sz": 61.88,
+          "ntl": 5285.1708,
           "pnl": 0.0,
-          "fee": 0.157464,
-          "t": 1798623901031,
-          "start": -115569.5,
-          "coin": "xyz:KORU",
+          "fee": 0.332965,
+          "t": 1798626860692,
+          "start": 1006.0,
+          "coin": "xyz:BRENTOIL",
+          "d": "Open Long"
+        },
+        {
+          "sz": 512.69,
+          "ntl": 43822.74704999935,
+          "pnl": 0.0,
+          "fee": 2.760826,
+          "t": 1798626985302,
+          "start": 1067.88,
+          "coin": "xyz:BRENTOIL",
+          "d": "Open Long"
+        },
+        {
+          "sz": 103.0,
+          "ntl": 9991.4332030032,
+          "pnl": 0.0,
+          "fee": 0.629457,
+          "t": 1798627095698,
+          "start": -25.744,
+          "coin": "xyz:COIN",
           "d": "Open Short"
         },
         {
-          "sz": 14.0,
-          "ntl": 10032.0656599996,
+          "sz": 140.8,
+          "ntl": 1999.6416000000002,
           "pnl": 0.0,
-          "fee": 0.632017,
-          "t": 1798623904185,
-          "start": -1486.442,
-          "coin": "xyz:MU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 372.0,
-          "ntl": 5309.3241,
-          "pnl": 0.0,
-          "fee": 0.334486,
-          "t": 1798624002779,
-          "start": -111497.7,
+          "fee": 0.125977,
+          "t": 1798627166336,
+          "start": -114593.6,
           "coin": "xyz:IREN",
           "d": "Open Short"
         },
         {
-          "sz": 410.0,
-          "ntl": 2499.278,
+          "sz": 16.351,
+          "ntl": 2296.1709299999998,
           "pnl": 0.0,
-          "fee": 0.157453,
-          "t": 1798624066845,
-          "start": -115979.5,
-          "coin": "xyz:KORU",
+          "fee": 0.144658,
+          "t": 1798627312295,
+          "start": -135734.256,
+          "coin": "xyz:NVDA",
           "d": "Open Short"
         },
         {
-          "sz": 783.2,
-          "ntl": 4766.790639978641,
+          "sz": 4.195,
+          "ntl": 2999.662710000113,
           "pnl": 0.0,
-          "fee": 0.300306,
-          "t": 1798624209990,
-          "start": -116389.5,
-          "coin": "xyz:KORU",
-          "d": "Open Short"
-        },
-        {
-          "sz": 6.756,
-          "ntl": 4840.2084599999525,
-          "pnl": 0.0,
-          "fee": 0.304932,
-          "t": 1798624274396,
-          "start": -1500.442,
+          "fee": 0.188978,
+          "t": 1798627336329,
+          "start": -1539.884,
           "coin": "xyz:MU",
           "d": "Open Short"
         },
         {
-          "sz": 337.7,
-          "ntl": 4816.421000002149,
+          "sz": 5.194,
+          "ntl": 2000.15746,
+          "pnl": -9.286872,
+          "fee": 0.126009,
+          "t": 1798627420585,
+          "start": 4856.067,
+          "coin": "xyz:TSLA",
+          "d": "Close Long"
+        },
+        {
+          "sz": 477.0,
+          "ntl": 6789.5770000106,
           "pnl": 0.0,
-          "fee": 0.303433,
-          "t": 1798624555857,
-          "start": -111869.7,
+          "fee": 0.427739,
+          "t": 1798627436910,
+          "start": -114734.4,
           "coin": "xyz:IREN",
+          "d": "Open Short"
+        },
+        {
+          "sz": 0.321,
+          "ntl": 45.08124,
+          "pnl": 0.0,
+          "fee": 0.00284,
+          "t": 1798627589973,
+          "start": -135750.607,
+          "coin": "xyz:NVDA",
           "d": "Open Short"
         }
       ]
